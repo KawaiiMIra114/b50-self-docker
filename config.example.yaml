@@ -1,0 +1,44 @@
+# Maimai Bot 配置文件
+
+# OneBot V11 连接配置
+onebot:
+  # WebSocket 地址 (如 NapCat)
+  url: "ws://127.0.0.1:3001"
+  # Access Token (可选)
+  access_token: ""
+  # 重连间隔 (秒)
+  reconnect_interval: 5
+
+# 水鱼查分器 API
+divingfish:
+  base_url: "https://www.diving-fish.com/api/maimaidxprober"
+
+# 落雪查分器 API
+lxns:
+  base_url: "https://maimai.lxns.net/api/v0"
+
+# Web 管理面板
+web:
+  # 是否启用
+  enabled: true
+  # 监听地址
+  host: "0.0.0.0"
+  # 监听端口
+  port: 8080
+  # 管理员密码 (首次启动后修改)
+  admin_password: "admin123"
+
+# 渲染设置
+render:
+  # B50 图片质量 (high/medium/low)
+  quality: "high"
+  # 封面缓存
+  cache_covers: true
+
+# 数据库
+database:
+  # SQLite 文件路径
+  path: "data/maimai.db"
+
+# 日志级别 (DEBUG/INFO/WARNING/ERROR)
+log_level: "INFO"

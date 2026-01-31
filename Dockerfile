@@ -1,14 +1,7 @@
 # =============================================
-# Maimai Bot Dockerfile
-# 多阶段构建：前端构建 + Python 运行环境
+# Maimai Bot Dockerfile (自包含版本)
 # =============================================
-# 
-# 使用方法:
-#   cd docker
-#   docker-compose up -d --build
-#
-# 注意: 此 Dockerfile 需要在项目根目录构建
-# =============================================
+# 所有代码已包含在此仓库中，直接构建即可
 
 # ===== Stage 1: 构建 Vue 前端 =====
 FROM node:20-alpine AS frontend-builder
@@ -34,8 +27,6 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1
 
 # 安装系统依赖
-# libzbar0: pyzbar 二维码识别
-# 其他: playwright 浏览器依赖
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libzbar0 \
     libglib2.0-0 \
@@ -62,24 +53,24 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# 安装 Playwright 浏览器 (仅 Chromium)
+# 安装 Playwright 浏览器
 RUN playwright install chromium
 
 # 复制应用代码
 COPY maimai_bot/ ./maimai_bot/
 COPY config.example.yaml ./
 
-# 从前端构建阶段复制静态文件
+# 复制前端构建产物
 COPY --from=frontend-builder /app/maimai_bot/web/static ./maimai_bot/web/static/
 
 # 创建数据目录
-RUN mkdir -p /app/data
+RUN mkdir -p /app/data /app/covers
 
 # 暴露端口
 EXPOSE 8080
 
 # 健康检查
-HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/status')" || exit 1
 
 # 启动命令

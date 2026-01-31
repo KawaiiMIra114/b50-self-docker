@@ -1,32 +1,28 @@
 # =============================================
-# Maimai Bot Docker Compose
+# Maimai Bot Docker Compose (自包含版本)
 # =============================================
-#
 # 使用方法:
-#   1. 复制 ../config.example.yaml 为 config.yaml
-#   2. 编辑 config.yaml 配置 OneBot 地址等
+#   1. cp config.example.yaml config.yaml
+#   2. 编辑 config.yaml
 #   3. docker-compose up -d --build
-#
 # =============================================
 
 version: '3.8'
 
 services:
   maimai-bot:
-    build:
-      context: ..           # 上下文为项目根目录
-      dockerfile: docker/Dockerfile
+    build: .
     image: maimai-bot:latest
     container_name: maimai-bot
     restart: unless-stopped
     
     ports:
-      - "8080:8080"  # Web 管理面板
+      - "8080:8080"
     
     volumes:
-      - ./config.yaml:/app/config.yaml:ro   # 配置文件
-      - ./data:/app/data                     # 数据库
-      - ./covers:/app/covers                 # 封面缓存
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data
+      - ./covers:/app/covers
     
     environment:
       - TZ=Asia/Shanghai
@@ -44,10 +40,3 @@ services:
       timeout: 10s
       retries: 3
       start_period: 15s
-    
-    networks:
-      - maimai-network
-
-networks:
-  maimai-network:
-    driver: bridge
