@@ -12,6 +12,8 @@ onebot:
 # 水鱼查分器 API
 divingfish:
   base_url: "https://www.diving-fish.com/api/maimaidxprober"
+  # Developer-Token (用于单曲成绩查询)
+  dev_token: ""
 
 # 落雪查分器 API
 lxns:

@@ -28,7 +28,11 @@ ENV PYTHONUNBUFFERED=1 \
 
 # 安装系统依赖
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    # 二维码识别
     libzbar0 \
+    # 中日韩字体 (必需！)
+    fonts-noto-cjk \
+    # Playwright 浏览器依赖
     libglib2.0-0 \
     libnss3 \
     libnspr4 \
